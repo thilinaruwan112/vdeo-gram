@@ -14,7 +14,7 @@ export function UpNext({ videos, onVideoSelect }: UpNextProps) {
   const isShorts = videos.every(v => v.type === 'short');
   
   return (
-    <div className="bg-card rounded-lg p-6">
+    <div>
       <h2 className="text-2xl font-bold font-headline mb-6">Up Next</h2>
       <ScrollArea className="h-[60vh] lg:h-[calc(100vh-200px)]">
         <div className="space-y-4">
