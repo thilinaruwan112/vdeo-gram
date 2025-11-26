@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Sidebar,
   SidebarHeader,
@@ -17,8 +18,11 @@ import {
 import { Logo } from '@/components/icons';
 import { Home, Flame, Clapperboard, Gamepad2, Music, Library, History, Settings, User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { cn } from '@/lib/utils';
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -32,13 +36,13 @@ export function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/" tooltip="Home" isActive>
+            <SidebarMenuButton href="/" tooltip="Home" isActive={pathname === '/'}>
               <Home />
               <span>Home</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip="Trending">
+            <SidebarMenuButton href="/trending" tooltip="Trending" isActive={pathname === '/trending'}>
               <Flame />
               <span>Trending</span>
             </SidebarMenuButton>
