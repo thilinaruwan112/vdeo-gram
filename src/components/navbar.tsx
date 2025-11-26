@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,12 +10,12 @@ export function Navbar() {
   return (
     <header className="p-4 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+        <Link href="/" className="flex items-center gap-4">
           <Logo className="h-8 w-8 text-primary" />
           <h1 className="text-3xl font-bold font-headline tracking-tight">
             VideoLibrary
           </h1>
-        </div>
+        </Link>
         <div className="relative w-full max-w-sm">
           <Input
             type="search"
