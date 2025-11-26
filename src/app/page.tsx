@@ -23,7 +23,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="px-4 sm:px-6 lg:px-8 pb-16">
         <BannerAd />
         <h2 className="text-2xl font-bold font-headline mb-6">
           Featured Videos
@@ -40,7 +40,7 @@ export default function Home() {
           shorts={featuredShorts}
           isLoading={isLoading}
         />
-      </main>
+      </div>
     </div>
   );
 }

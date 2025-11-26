@@ -15,8 +15,7 @@ import {
   SidebarGroupLabel,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
-import { Logo } from '@/components/icons';
-import { Home, Flame, Clapperboard, Gamepad2, Music, Library, History, Settings, User } from 'lucide-react';
+import { Home, Flame, Clapperboard, Gamepad2, Music, Library, History, Settings } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { cn } from '@/lib/utils';
 
@@ -25,14 +24,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold font-headline tracking-tight group-data-[collapsible=icon]:hidden">
-              VideoLibrary
-            </span>
-        </Link>
-      </SidebarHeader>
+      <SidebarHeader />
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>

@@ -28,7 +28,7 @@ export default function TrendingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="px-4 sm:px-6 lg:px-8 pb-16">
         <div className="my-8">
             <h1 className="text-3xl font-bold font-headline">Trending</h1>
         </div>
@@ -60,7 +60,7 @@ export default function TrendingPage() {
                 />
             </>
         )}
-      </main>
+      </div>
     </div>
   );
 }

@@ -45,7 +45,7 @@ export default function VideoPage() {
   if (selectedVideo.type === 'short') {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <main className="flex flex-col lg:flex-row items-start justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="flex flex-col lg:flex-row items-start justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
           <div className="w-full max-w-sm">
             <ShortPlayer
               video={selectedVideo}
@@ -55,14 +55,14 @@ export default function VideoPage() {
           <div className="w-full max-w-sm lg:max-w-xs">
             <UpNext videos={upNextVideos.filter(v => v.type === 'short')} onVideoSelect={handleVideoSelect} />
           </div>
-        </main>
+        </div>
       </div>
     )
   }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm_px-6 lg_px-8 pt-8">
         <div className="lg:col-span-2 xl:col-span-3">
           <VideoPlayer
             video={selectedVideo}
@@ -76,7 +76,7 @@ export default function VideoPage() {
         <div className="lg:col-span-1 xl:col-span-1">
           <UpNext videos={upNextVideos.filter(v => v.type === 'video')} onVideoSelect={handleVideoSelect} />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

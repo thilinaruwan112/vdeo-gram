@@ -1,15 +1,23 @@
 
 'use client';
 
+import Link from 'next/link';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Logo } from '@/components/icons';
 
 export function AppHeader() {
   return (
-    <header className="p-4 sm:p-6 lg:p-8 flex items-center gap-4">
+    <header className="sticky top-0 z-10 p-4 sm:p-6 lg:p-8 flex items-center gap-4 bg-background/80 backdrop-blur-sm border-b">
         <SidebarTrigger className="flex" />
+        <Link href="/" className="flex items-center gap-2">
+            <Logo className="h-8 w-8 text-primary" />
+            <span className="text-2xl font-bold font-headline tracking-tight">
+              VideoLibrary
+            </span>
+        </Link>
+        <div className="flex-1" />
         <div className="relative w-full max-w-sm">
           <Input
             type="search"
