@@ -58,7 +58,7 @@ export default function VideoPage() {
   const upNextContent = videos.filter((v) => v.id !== selectedContent.id);
 
   return (
-    <div className="min-h-screen bg-background text-foreground lg:pl-8">
+    <div className="min-h-screen bg-background text-foreground lg:pl-8 lg:pt-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
         <div className="lg:col-span-2 xl:col-span-3">
           <VideoPlayer
