@@ -70,7 +70,7 @@ export default function VideoPage() {
             <p className="text-muted-foreground">{selectedContent.views} views</p>
           </div>
         </div>
-        <div className="lg:col-span-1 xl:col-span-1 lg:pt-8 lg:px-8">
+        <div className="lg:col-span-1 xl:col-span-1">
           <UpNext videos={upNextContent.filter(v => v.type === 'video')} onVideoSelect={handleContentSelect} />
         </div>
       </div>

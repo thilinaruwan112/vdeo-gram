@@ -14,7 +14,7 @@ export function UpNext({ videos, onVideoSelect }: UpNextProps) {
   const isStories = videos.every(v => v.type === 'story');
   
   return (
-    <div>
+    <div className="p-4">
       <h2 className="text-2xl font-bold font-headline mb-6">Up Next</h2>
       <ScrollArea className="h-[60vh] lg:h-[calc(100vh-200px)]">
         <div className="space-y-4">
