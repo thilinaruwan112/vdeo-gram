@@ -9,7 +9,7 @@ import { Logo } from '@/components/icons';
 
 export function AppHeader() {
   return (
-    <header className="relative z-10 px-4 sm:px-6 lg:px-8 flex items-center gap-4 bg-background border-b h-[100px]">
+    <header className="relative z-10 px-4 sm:px-6 lg:px-8 flex items-center gap-4 bg-background border-b h-[60px]">
         <SidebarTrigger className="flex" />
         <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-primary" />
