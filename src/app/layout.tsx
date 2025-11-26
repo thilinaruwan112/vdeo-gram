@@ -7,6 +7,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
 import { NProgressProvider } from '@/components/nprogress-provider';
+import { useIsMobile } from '@/hooks/use-mobile';
 import './nprogress.css';
 
 const metadata: Metadata = {
@@ -16,13 +17,16 @@ const metadata: Metadata = {
 
 function AppBody({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isVideoPage = pathname.startsWith('/video/');
+  const isMobile = useIsMobile();
+  const isImmersivePage = pathname.startsWith('/video/') || pathname.startsWith('/story/');
+  const showChrome = !isImmersivePage || !isMobile;
+
 
   return (
     <div className="flex flex-col h-screen">
-      {!isVideoPage && <AppHeader />}
+      {showChrome && <AppHeader />}
       <div className="flex flex-1 overflow-hidden">
-        {!isVideoPage && <AppSidebar />}
+        {showChrome && <AppSidebar />}
         <main className="flex-1 overflow-y-auto">
           {children}
         </main>
