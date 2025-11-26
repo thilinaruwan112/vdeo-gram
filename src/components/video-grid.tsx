@@ -2,13 +2,15 @@ import Link from 'next/link';
 import { VideoCard } from './video-card';
 import type { Video } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
+import { GridAd } from './grid-ad';
 
 type VideoGridProps = {
   videos: Video[];
   isLoading: boolean;
+  showAd?: boolean;
 };
 
-export function VideoGrid({ videos, isLoading }: VideoGridProps) {
+export function VideoGrid({ videos, isLoading, showAd = true }: VideoGridProps) {
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -23,11 +25,25 @@ export function VideoGrid({ videos, isLoading }: VideoGridProps) {
     );
   }
 
+  const adPosition = 4;
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {videos.map((video) => (
+      {videos.slice(0, adPosition).map((video) => (
         <Link href={`/video/${video.slug}`} key={video.id}>
-            <VideoCard video={video} />
+          <VideoCard video={video} />
+        </Link>
+      ))}
+      
+      {showAd && videos.length > adPosition && (
+        <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
+            <GridAd />
+        </div>
+      )}
+
+      {videos.slice(adPosition).map((video) => (
+        <Link href={`/video/${video.slug}`} key={video.id}>
+          <VideoCard video={video} />
         </Link>
       ))}
     </div>

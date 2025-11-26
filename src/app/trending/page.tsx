@@ -41,6 +41,7 @@ export default function TrendingPage() {
             <VideoGrid
               videos={trendingVideos}
               isLoading={isLoading}
+              showAd={false}
             />
           </>
         )}
