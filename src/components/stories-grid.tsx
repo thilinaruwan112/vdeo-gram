@@ -27,7 +27,7 @@ export function StoriesGrid({ stories, isLoading }: StoriesGridProps) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4">
       {stories.map((story) => (
-        <Link href={`/video/${story.slug}`} key={story.id}>
+        <Link href={`/story/${story.slug}`} key={story.id}>
             <StoryCard story={story} />
         </Link>
       ))}
