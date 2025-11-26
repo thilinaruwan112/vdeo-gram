@@ -1,3 +1,4 @@
+
 'use client';
 import type { Metadata } from 'next';
 import { usePathname } from 'next/navigation';
@@ -19,14 +20,16 @@ function AppBody({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const isImmersivePage = pathname.startsWith('/video/') || pathname.startsWith('/story/');
-  const showChrome = !isImmersivePage || !isMobile;
+  
+  const showHeader = !isImmersivePage || !isMobile;
+  const showSidebar = !isImmersivePage;
 
 
   return (
     <div className="flex flex-col h-screen">
-      {showChrome && <AppHeader />}
+      {showHeader && <AppHeader />}
       <div className="flex flex-1 overflow-hidden">
-        {showChrome && <AppSidebar />}
+        {showSidebar && <AppSidebar />}
         <main className="flex-1 overflow-y-auto">
           {children}
         </main>
