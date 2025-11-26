@@ -6,7 +6,7 @@ import { VideoGrid } from '@/components/video-grid';
 import { InterstitialAd } from '@/components/interstitial-ad';
 import { VideoPlayer } from '@/components/video-player';
 import { BannerAd } from '@/components/banner-ad';
-import { Logo } from '@/components/icons';
+import { Navbar } from '@/components/navbar';
 import { UpNext } from '@/components/up-next';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
@@ -76,14 +76,7 @@ export default function Home() {
   return (
     <>
       <div className="min-h-screen bg-background text-foreground">
-        <header className="p-4 sm:p-6 lg:p-8">
-          <div className="flex items-center gap-4">
-            <Logo className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold font-headline tracking-tight">
-              VideoLibrary
-            </h1>
-          </div>
-        </header>
+        <Navbar />
 
         <main className="px-4 sm:px-6 lg:px-8 pb-16">
           <BannerAd />
