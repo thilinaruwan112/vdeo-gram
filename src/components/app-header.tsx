@@ -8,7 +8,7 @@ import { Search } from 'lucide-react';
 export function AppHeader() {
   return (
     <header className="p-4 sm:p-6 lg:p-8 flex items-center gap-4">
-        <SidebarTrigger className="flex md:hidden" />
+        <SidebarTrigger />
         <div className="relative w-full max-w-sm">
           <Input
             type="search"

@@ -14,7 +14,6 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarSeparator,
-  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/icons';
 import { Home, Flame, Clapperboard, Gamepad2, Music, Library, History, Settings, User } from 'lucide-react';
@@ -27,15 +26,12 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-primary" />
             <span className="text-2xl font-bold font-headline tracking-tight group-data-[collapsible=icon]:hidden">
               VideoLibrary
             </span>
-          </Link>
-          <SidebarTrigger className="hidden md:flex" />
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
