@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "bannerAd",
+      "description": "A placeholder for a banner advertisement.",
+      "imageUrl": "https://images.unsplash.com/photo-1604011237320-8e0506614fdf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhYnN0cmFjdCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzY0MTA1NTM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract technology"
+    },
+    {
+      "id": "videoThumb1",
+      "description": "Thumbnail for video 1",
+      "imageUrl": "https://images.unsplash.com/photo-1744661625323-6f3be0a1e767?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzeW50aHdhdmUlMjBjaXR5fGVufDB8fHx8MTc2NDE4MTY5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "synthwave city"
+    },
+    {
+      "id": "videoThumb2",
+      "description": "Thumbnail for video 2",
+      "imageUrl": "https://images.unsplash.com/photo-1668044143825-ee9f0e534cda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmb3Jlc3QlMjB0cmFpbHxlbnwwfHx8fDE3NjQwODMxMDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest trail"
+    },
+    {
+      "id": "videoThumb3",
+      "description": "Thumbnail for video 3",
+      "imageUrl": "https://images.unsplash.com/photo-1615472768508-9db82090f4c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvY2VhbiUyMHdhdmVzfGVufDB8fHx8MTc2NDA5MjI3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ocean waves"
+    },
+    {
+      "id": "videoThumb4",
+      "description": "Thumbnail for video 4",
+      "imageUrl": "https://images.unsplash.com/photo-1613075019881-f475574c236a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb3VudGFpbiUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3NjQxNTcwNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "videoThumb5",
+      "description": "Thumbnail for video 5",
+      "imageUrl": "https://images.unsplash.com/photo-1467810160588-c86c0deb5d16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bmlnaHQlMjBza3l8ZW58MHx8fHwxNzY0MTMzNDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "night sky"
+    },
+    {
+      "id": "videoThumb6",
+      "description": "Thumbnail for video 6",
+      "imageUrl": "https://images.unsplash.com/photo-1546349851-64285be8e9fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzY0MDc5MDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "videoThumb7",
+      "description": "Thumbnail for video 7",
+      "imageUrl": "https://images.unsplash.com/photo-1541256123332-c1c9d0a59dee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGVzZXJ0JTIwZHVuZXN8ZW58MHx8fHwxNzY0MTI1Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desert dunes"
+    },
+    {
+      "id": "videoThumb8",
+      "description": "Thumbnail for video 8",
+      "imageUrl": "https://images.unsplash.com/photo-1606138369223-fb3a260d9b99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwY2FyfGVufDB8fHx8MTc2NDE3NDcwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic car"
+    }
+  ]
 }
