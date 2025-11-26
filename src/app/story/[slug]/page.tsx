@@ -50,18 +50,18 @@ export default function StoryPage() {
 
   if (selectedContent.type === 'story') {
     return (
-      <div className="min-h-screen bg-background text-foreground">
-        <div className="flex flex-col lg:flex-row items-start justify-center gap-16 px-4 sm:px-6 lg:px-8 py-12">
-          <div className="w-full max-w-2xl">
-            <StoryViewer
-              story={selectedContent}
-            />
-          </div>
-          <div className="w-full lg:w-96 lg:sticky lg:top-8">
-            <UpNext videos={upNextContent.filter(v => v.type === 'story')} onVideoSelect={handleContentSelect} />
-          </div>
+        <div className="min-h-screen bg-background text-foreground lg:pt-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 lg:gap-4 items-start max-w-7xl mx-auto">
+                <div className="lg:col-span-2 xl:col-span-3">
+                    <StoryViewer
+                        story={selectedContent}
+                    />
+                </div>
+                <div className="lg:col-span-1 xl:col-span-1 lg:sticky lg:top-8">
+                    <UpNext videos={upNextContent.filter(v => v.type === 'story')} onVideoSelect={handleContentSelect} />
+                </div>
+            </div>
         </div>
-      </div>
     )
   }
 
