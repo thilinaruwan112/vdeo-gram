@@ -9,8 +9,8 @@ import { Logo } from '@/components/icons';
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-10 p-4 sm:p-6 lg:p-8 flex items-center gap-4 bg-background/80 backdrop-blur-sm border-b">
-        <SidebarTrigger className="flex" />
+    <header className="relative z-10 p-4 sm:p-6 lg:p-8 flex items-center gap-4 bg-background border-b">
+        <SidebarTrigger className="flex md:hidden" />
         <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-primary" />
             <span className="text-2xl font-bold font-headline tracking-tight">

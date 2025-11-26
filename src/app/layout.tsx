@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
 
@@ -24,10 +24,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <div className="flex">
-            <AppSidebar />
-            <div className="flex flex-col w-full">
-              <AppHeader />
+          <div className="flex flex-col h-screen">
+            <AppHeader />
+            <div className="flex flex-1 overflow-hidden">
+              <AppSidebar />
               <main className="flex-1 overflow-y-auto">
                 {children}
               </main>
