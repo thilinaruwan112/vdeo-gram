@@ -6,6 +6,7 @@ import { videos, getVideoBySlug, type Video } from '@/lib/data';
 import { VideoPlayer } from '@/components/video-player';
 import { ShortPlayer } from '@/components/short-player';
 import { UpNext } from '@/components/up-next';
+import { Progress } from '@/components/ui/progress';
 
 export default function VideoPage() {
   const router = useRouter();
@@ -13,6 +14,7 @@ export default function VideoPage() {
   const slug = params.slug as string;
   
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
+  const [loadingProgress, setLoadingProgress] = useState(0);
 
   useEffect(() => {
     if (slug) {
@@ -24,6 +26,23 @@ export default function VideoPage() {
       }
     }
   }, [slug, router]);
+
+  useEffect(() => {
+    if (!selectedVideo) {
+      const interval = setInterval(() => {
+        setLoadingProgress((prev) => {
+          if (prev >= 95) {
+            clearInterval(interval);
+            return 95;
+          }
+          return prev + 5;
+        });
+      }, 100);
+      return () => clearInterval(interval);
+    } else {
+      setLoadingProgress(100);
+    }
+  }, [selectedVideo]);
 
   const handleVideoSelect = (video: Video) => {
     router.push(`/video/${video.slug}`);
@@ -37,7 +56,13 @@ export default function VideoPage() {
   }
 
   if (!selectedVideo) {
-    return <div>Loading...</div>;
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <div className="w-1/2 max-w-sm">
+          <Progress value={loadingProgress} />
+        </div>
+      </div>
+    );
   }
 
   const upNextVideos = videos.filter((v) => v.id !== selectedVideo.id);
