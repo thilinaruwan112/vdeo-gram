@@ -12,19 +12,19 @@ import {
   Rewind,
 } from 'lucide-react';
 import type { Video } from '@/lib/data';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type VideoPlayerProps = {
   video: Video | null;
-  isOpen: boolean;
-  onClose: () => void;
+  onClose: () => void; // Keep for potential future use, but not for dialog
+  onVideoEnd?: () => void;
 };
 
-export function VideoPlayer({ video, isOpen, onClose }: VideoPlayerProps) {
+export function VideoPlayer({ video, onVideoEnd }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(1);
@@ -35,42 +35,62 @@ export function VideoPlayer({ video, isOpen, onClose }: VideoPlayerProps) {
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const formatTime = (timeInSeconds: number) => {
-    if (isNaN(timeInSeconds) || timeInSeconds === 0) return '00:00';
+    if (isNaN(timeInSeconds) || timeInSeconds <= 0) return '00:00';
     const minutes = Math.floor(timeInSeconds / 60);
     const seconds = Math.floor(timeInSeconds % 60);
     return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   };
 
-  const hideControls = () => {
-    if (isPlaying) {
+  const hideControls = useCallback(() => {
+    if (isPlaying && !document.fullscreenElement) {
       setShowControls(false);
     }
-  };
+  },[isPlaying]);
 
-  const handleMouseMove = () => {
+  const handleMouseMove = useCallback(() => {
     setShowControls(true);
     if (controlsTimeoutRef.current) {
       clearTimeout(controlsTimeoutRef.current);
     }
     controlsTimeoutRef.current = setTimeout(hideControls, 3000);
-  };
+  }, [hideControls]);
 
   useEffect(() => {
     const videoElement = videoRef.current;
-    if (!videoElement) return;
+    if (videoElement) {
+        // Reset state for new video
+        videoElement.pause();
+        setProgress(0);
+        setDuration(0);
 
-    if (isOpen) {
-      videoElement.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-      controlsTimeoutRef.current = setTimeout(hideControls, 3000);
-    } else {
-      videoElement.pause();
-      setIsPlaying(false);
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-        setIsFullscreen(false);
-      }
+        // Load new video source
+        videoElement.src = video?.videoSrc || '';
+        videoElement.load();
+        
+        const playPromise = videoElement.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                setIsPlaying(true);
+                controlsTimeoutRef.current = setTimeout(hideControls, 3000);
+            }).catch(() => {
+                setIsPlaying(false);
+                // Autoplay was prevented, show play button
+                setShowControls(true);
+            });
+        }
     }
-  }, [isOpen]);
+  }, [video, hideControls]);
+
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   const togglePlayPause = () => {
     if (videoRef.current) {
@@ -111,8 +131,13 @@ export function VideoPlayer({ video, isOpen, onClose }: VideoPlayerProps) {
 
   const toggleMute = () => {
     if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
+      const newMuted = !videoRef.current.muted;
+      videoRef.current.muted = newMuted;
+      setIsMuted(newMuted);
+      if(!newMuted && videoRef.current.volume === 0) {
+        videoRef.current.volume = 0.5;
+        setVolume(0.5);
+      }
     }
   };
 
@@ -126,83 +151,94 @@ export function VideoPlayer({ video, isOpen, onClose }: VideoPlayerProps) {
   };
   
   const toggleFullscreen = useCallback(() => {
-    const playerElement = videoRef.current?.parentElement;
+    const playerElement = playerContainerRef.current;
     if (!playerElement) return;
 
     if (!document.fullscreenElement) {
       playerElement.requestFullscreen().catch(err => {
         alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
       });
-      setIsFullscreen(true);
     } else {
       document.exitFullscreen();
-      setIsFullscreen(false);
     }
   }, []);
 
+  if (!video) return null;
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-black border-0 p-0 max-w-none w-screen h-screen sm:rounded-none">
-        {video && (
-          <div className="relative w-full h-full" onMouseMove={handleMouseMove} onMouseLeave={() => setShowControls(false)}>
-            <video
-              ref={videoRef}
-              src={video.videoSrc}
-              className="w-full h-full object-contain"
-              onTimeUpdate={handleTimeUpdate}
-              onLoadedMetadata={handleLoadedMetadata}
-              onClick={togglePlayPause}
-              onEnded={() => setIsPlaying(false)}
+    <div 
+      ref={playerContainerRef}
+      className="relative w-full aspect-video bg-black rounded-lg overflow-hidden" 
+      onMouseMove={handleMouseMove} 
+      onMouseLeave={hideControls}
+    >
+        <video
+          ref={videoRef}
+          className="w-full h-full object-contain"
+          onTimeUpdate={handleTimeUpdate}
+          onLoadedMetadata={handleLoadedMetadata}
+          onClick={togglePlayPause}
+          onEnded={() => {
+            setIsPlaying(false);
+            onVideoEnd?.();
+          }}
+        />
+        <div
+            className={cn(
+            'absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity duration-300',
+            isPlaying || !showControls ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            )}
+        >
+            <Button variant="ghost" size="icon" className="text-white w-20 h-20 hover:bg-white/10" onClick={togglePlayPause}>
+                <Play className="w-16 h-16" />
+            </Button>
+        </div>
+        <div
+            className={cn(
+            'absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent transition-opacity duration-300',
+            showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            )}
+        >
+            <div className="flex items-center gap-4 text-white">
+            <span className="text-sm font-mono">{formatTime(progress)}</span>
+            <Slider
+                value={[progress]}
+                max={duration || 1}
+                step={1}
+                onValueChange={handleProgressChange}
+                className="w-full"
             />
-            <div
-              className={cn(
-                'absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent transition-opacity duration-300',
-                showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
-              )}
-            >
-              <div className="flex items-center gap-4 text-white">
-                <span className="text-sm font-mono">{formatTime(progress)}</span>
-                <Slider
-                  value={[progress]}
-                  max={duration}
-                  step={1}
-                  onValueChange={handleProgressChange}
-                  className="w-full"
-                />
-                <span className="text-sm font-mono">{formatTime(duration)}</span>
-              </div>
-              <div className="flex items-center justify-between mt-2">
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleSeek(-10)}>
-                    <Rewind />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={togglePlayPause}>
-                    {isPlaying ? <Pause /> : <Play />}
-                  </Button>
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleSeek(10)}>
-                    <FastForward />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={toggleMute}>
-                    {isMuted || volume === 0 ? <VolumeX /> : <Volume2 />}
-                  </Button>
-                  <Slider
-                    value={[isMuted ? 0 : volume]}
-                    max={1}
-                    step={0.1}
-                    onValueChange={handleVolumeChange}
-                    className="w-24"
-                  />
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={toggleFullscreen}>
-                        {isFullscreen ? <Minimize /> : <Maximize />}
-                    </Button>
-                </div>
-              </div>
+            <span className="text-sm font-mono">{formatTime(duration)}</span>
             </div>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
+            <div className="flex items-center justify-between mt-2">
+            <div className="flex items-center gap-2">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleSeek(-10)}>
+                <Rewind />
+                </Button>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={togglePlayPause}>
+                {isPlaying ? <Pause /> : <Play />}
+                </Button>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={() => handleSeek(10)}>
+                <FastForward />
+                </Button>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={toggleMute}>
+                {isMuted || volume === 0 ? <VolumeX /> : <Volume2 />}
+                </Button>
+                <Slider
+                value={[isMuted ? 0 : volume]}
+                max={1}
+                step={0.1}
+                onValueChange={handleVolumeChange}
+                className="w-24"
+                />
+            </div>
+            <div className="flex items-center gap-2">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" onClick={toggleFullscreen}>
+                    {isFullscreen ? <Minimize /> : <Maximize />}
+                </Button>
+            </div>
+            </div>
+        </div>
+    </div>
   );
 }
