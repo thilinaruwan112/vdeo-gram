@@ -59,18 +59,18 @@ export default function VideoPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 lg:gap-8">
         <div className="lg:col-span-2 xl:col-span-3">
           <VideoPlayer
             video={selectedContent.type === 'video' ? selectedContent : null}
             onVideoEnd={() => handleContentSelect(upNextContent.filter(v => v.type === 'video')[0])}
           />
-          <div className="mt-4">
+          <div className="p-4">
             <h1 className="text-2xl font-bold font-headline">{selectedContent.title}</h1>
             <p className="text-muted-foreground">{selectedContent.views} views</p>
           </div>
         </div>
-        <div className="lg:col-span-1 xl:col-span-1">
+        <div className="lg:col-span-1 xl:col-span-1 lg:pt-8 lg:px-8">
           <UpNext videos={upNextContent.filter(v => v.type === 'video')} onVideoSelect={handleContentSelect} />
         </div>
       </div>

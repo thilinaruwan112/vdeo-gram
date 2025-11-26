@@ -168,7 +168,7 @@ export function VideoPlayer({ video, onVideoEnd }: VideoPlayerProps) {
   return (
     <div 
       ref={playerContainerRef}
-      className="relative w-full aspect-video bg-black rounded-lg overflow-hidden" 
+      className="relative w-full aspect-video bg-black overflow-hidden" 
       onMouseMove={handleMouseMove} 
       onMouseLeave={hideControls}
     >

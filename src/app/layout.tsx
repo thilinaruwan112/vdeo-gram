@@ -20,7 +20,7 @@ function AppBody({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex flex-col h-screen">
-      <AppHeader showSidebarTrigger={!isVideoPage} />
+      {!isVideoPage && <AppHeader />}
       <div className="flex flex-1 overflow-hidden">
         {!isVideoPage && <AppSidebar />}
         <main className="flex-1 overflow-y-auto">
