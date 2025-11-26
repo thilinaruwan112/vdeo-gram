@@ -4,10 +4,8 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { videos, getVideoBySlug, type Video } from '@/lib/data';
 import { VideoPlayer } from '@/components/video-player';
+import { ShortPlayer } from '@/components/short-player';
 import { UpNext } from '@/components/up-next';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
 
 export default function VideoPage() {
   const router = useRouter();
@@ -22,7 +20,6 @@ export default function VideoPage() {
       if (video) {
         setSelectedVideo(video);
       } else {
-        // Handle video not found, maybe redirect
         router.push('/');
       }
     }
@@ -31,13 +28,37 @@ export default function VideoPage() {
   const handleVideoSelect = (video: Video) => {
     router.push(`/video/${video.slug}`);
   };
+  
+  const handleNextVideo = () => {
+    if (!selectedVideo) return;
+    const currentIndex = videos.findIndex(v => v.id === selectedVideo.id);
+    const nextVideo = videos[(currentIndex + 1) % videos.length];
+    handleVideoSelect(nextVideo);
+  }
 
   if (!selectedVideo) {
-    // Optional: add a loading state
     return <div>Loading...</div>;
   }
 
   const upNextVideos = videos.filter((v) => v.id !== selectedVideo.id);
+
+  if (selectedVideo.type === 'short') {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <main className="flex flex-col lg:flex-row items-center justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
+          <div className="w-full max-w-sm">
+            <ShortPlayer
+              video={selectedVideo}
+              onVideoEnd={handleNextVideo}
+            />
+          </div>
+          <div className="w-full max-w-sm lg:max-w-xs">
+            <UpNext videos={upNextVideos.filter(v => v.type === 'short')} onVideoSelect={handleVideoSelect} />
+          </div>
+        </main>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -53,7 +74,7 @@ export default function VideoPage() {
           </div>
         </div>
         <div className="lg:col-span-1 xl:col-span-1">
-          <UpNext videos={upNextVideos} onVideoSelect={handleVideoSelect} />
+          <UpNext videos={upNextVideos.filter(v => v.type === 'video')} onVideoSelect={handleVideoSelect} />
         </div>
       </main>
     </div>
