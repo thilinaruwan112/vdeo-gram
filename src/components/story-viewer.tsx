@@ -14,7 +14,7 @@ export function StoryViewer({ story }: StoryViewerProps) {
 
   return (
     <article className="prose prose-invert lg:prose-lg max-w-none mx-auto">
-        <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg">
+        <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg lg:shadow-xl lg:shadow-primary/20">
             <Image
                 src={story.thumbnail.imageUrl}
                 alt={story.title}
