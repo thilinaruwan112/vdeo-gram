@@ -26,26 +26,23 @@ export function VideoGrid({ videos, isLoading, showAd = true }: VideoGridProps) 
   }
 
   const adPosition = 4;
+  const content: (Video | { isAd: true })[] = [...videos];
+  if (showAd && videos.length > adPosition) {
+    content.splice(adPosition, 0, { isAd: true });
+  }
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {videos.slice(0, adPosition).map((video) => (
-        <Link href={`/video/${video.slug}`} key={video.id}>
-          <VideoCard video={video} />
-        </Link>
-      ))}
-      
-      {showAd && videos.length > adPosition && (
-        <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
-            <GridAd />
-        </div>
-      )}
-
-      {videos.slice(adPosition).map((video) => (
-        <Link href={`/video/${video.slug}`} key={video.id}>
-          <VideoCard video={video} />
-        </Link>
-      ))}
+      {content.map((item, index) => {
+        if ('isAd' in item) {
+          return <GridAd key="ad" />;
+        }
+        return (
+          <Link href={`/video/${item.slug}`} key={item.id}>
+            <VideoCard video={item} />
+          </Link>
+        );
+      })}
     </div>
   );
 }

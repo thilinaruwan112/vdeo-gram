@@ -1,9 +1,8 @@
-
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button } from './ui/button';
 
 export function GridAd() {
   const adImage = PlaceHolderImages.find((img) => img.id === 'gridAd');
@@ -11,29 +10,32 @@ export function GridAd() {
   if (!adImage) return null;
 
   return (
-    <Card className="relative w-full h-40 md:h-52 overflow-hidden my-8 border-accent/50 shadow-lg shadow-accent/10">
-      <Image
-        src={adImage.imageUrl}
-        alt={adImage.description}
-        fill
-        className="object-cover"
-        data-ai-hint={adImage.imageHint}
-      />
-      <div className="absolute inset-0 bg-black/60" />
-      <div className="absolute top-4 left-4">
-        <Badge variant="secondary" className="text-xs">Advertisement</Badge>
+    <Card className="group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 h-full flex flex-col">
+       <div className="relative aspect-video">
+        <Image
+          src={adImage.imageUrl}
+          alt={adImage.description}
+          fill
+          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+          data-ai-hint={adImage.imageHint}
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <Badge
+          variant="secondary"
+          className="absolute top-2 left-2 text-xs"
+        >
+          Ad
+        </Badge>
       </div>
-      <div className="absolute inset-0 flex items-center justify-between p-8">
-        <div className="text-white max-w-md">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">Level Up Your Skills</h3>
-            <p className="mt-2 text-sm md:text-base text-neutral-300">
-                Join thousands of creators and learn new skills with our online courses.
-            </p>
-        </div>
-        <Button size="lg" variant="primary" className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0">
-            Learn More
-        </Button>
-      </div>
+      <CardContent className="p-4 space-y-2 flex-grow flex flex-col">
+        <h3 className="font-bold font-headline text-base leading-tight text-foreground flex-grow">
+          Level Up Your Skills
+        </h3>
+        <p className="text-xs text-muted-foreground line-clamp-2">
+            Join thousands of creators and learn new skills with our online courses.
+        </p>
+        <Button size="sm" className="w-full mt-2">Learn More</Button>
+      </CardContent>
     </Card>
   );
 }
