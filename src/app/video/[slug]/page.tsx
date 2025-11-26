@@ -46,7 +46,7 @@ export default function VideoPage() {
   }
 
   if (isLoading || !selectedContent) {
-    return (
+     return (
       <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-background">
         <div className="w-full h-full flex items-center justify-center">
             <Progress value={100} className="absolute top-0 left-0 h-1 w-full animate-pulse duration-1000" />
