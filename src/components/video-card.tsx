@@ -1,11 +1,12 @@
+
 import Image from 'next/image';
 import { Clock, Eye } from 'lucide-react';
-import type { Video } from '@/lib/data';
+import type { ContentItem } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 type VideoCardProps = {
-  video: Video;
+  video: ContentItem & { type: 'video' };
 };
 
 export function VideoCard({ video }: VideoCardProps) {

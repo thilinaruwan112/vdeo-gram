@@ -8,10 +8,9 @@ import { StoriesGrid } from '@/components/stories-grid';
 import { Separator } from '@/components/ui/separator';
 
 export default function TrendingPage() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 200); 

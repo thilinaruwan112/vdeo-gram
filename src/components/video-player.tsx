@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
@@ -11,13 +12,13 @@ import {
   FastForward,
   Rewind,
 } from 'lucide-react';
-import type { Video } from '@/lib/data';
+import type { ContentItem } from '@/lib/data';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type VideoPlayerProps = {
-  video: Video | null;
+  video: (ContentItem & { type: 'video' }) | null;
   onVideoEnd?: () => void;
 };
 

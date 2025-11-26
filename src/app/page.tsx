@@ -2,18 +2,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { videos, type Video } from '@/lib/data';
+import { videos, type ContentItem } from '@/lib/data';
 import { VideoGrid } from '@/components/video-grid';
 import { StoriesGrid } from '@/components/stories-grid';
 import { BannerAd } from '@/components/banner-ad';
 import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Data is now loaded on the server, but we can keep a brief client-side loading for effect if needed
   useEffect(() => {
-    setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 200); // Short delay for visual transition

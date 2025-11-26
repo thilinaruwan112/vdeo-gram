@@ -1,11 +1,11 @@
 
 import Link from 'next/link';
 import { StoryCard } from './story-card';
-import type { Video } from '@/lib/data';
+import type { ContentItem } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 
 type StoriesGridProps = {
-  stories: Video[];
+  stories: (ContentItem & { type: 'story' })[];
   isLoading: boolean;
 };
 

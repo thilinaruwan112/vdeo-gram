@@ -1,11 +1,12 @@
+
 import Link from 'next/link';
 import { VideoCard } from './video-card';
-import type { Video } from '@/lib/data';
+import type { ContentItem } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GridAd } from './grid-ad';
 
 type VideoGridProps = {
-  videos: Video[];
+  videos: (ContentItem & { type: 'video' })[];
   isLoading: boolean;
   showAd?: boolean;
 };
@@ -26,7 +27,7 @@ export function VideoGrid({ videos, isLoading, showAd = true }: VideoGridProps) 
   }
 
   const adPosition = 4;
-  const content: (Video | { isAd: true })[] = [...videos];
+  const content: (ContentItem & {type: 'video'} | { isAd: true })[] = [...videos];
   if (showAd && videos.length > adPosition) {
     content.splice(adPosition, 0, { isAd: true });
   }

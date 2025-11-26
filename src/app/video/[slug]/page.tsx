@@ -1,9 +1,10 @@
+
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { videos, getVideoBySlug, type Video } from '@/lib/data';
+import { videos, getVideoBySlug, type ContentItem } from '@/lib/data';
 import { VideoPlayer } from '@/components/video-player';
-import { StoryPlayer } from '@/components/story-player';
+import { StoryViewer } from '@/components/story-viewer';
 import { UpNext } from '@/components/up-next';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -12,33 +13,33 @@ export default function VideoPage() {
   const params = useParams();
   const slug = params.slug as string;
   
-  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
+  const [selectedContent, setSelectedContent] = useState<ContentItem | null>(null);
 
   useEffect(() => {
     if (slug) {
-      const video = getVideoBySlug(slug);
-      if (video) {
+      const content = getVideoBySlug(slug);
+      if (content) {
         // Simulate a small delay to see the progress bar
-        setTimeout(() => setSelectedVideo(video), 200);
+        setTimeout(() => setSelectedContent(content), 200);
       } else {
         router.push('/');
       }
     }
   }, [slug, router]);
 
-  const handleVideoSelect = (video: Video) => {
-    setSelectedVideo(null); // Show loading state
-    router.push(`/video/${video.slug}`);
+  const handleContentSelect = (content: ContentItem) => {
+    setSelectedContent(null); // Show loading state
+    router.push(`/video/${content.slug}`);
   };
   
-  const handleNextVideo = () => {
-    if (!selectedVideo) return;
-    const currentIndex = videos.findIndex(v => v.id === selectedVideo.id);
-    const nextVideo = videos[(currentIndex + 1) % videos.length];
-    handleVideoSelect(nextVideo);
+  const handleNext = () => {
+    if (!selectedContent) return;
+    const currentIndex = videos.findIndex(v => v.id === selectedContent.id);
+    const nextContent = videos[(currentIndex + 1) % videos.length];
+    handleContentSelect(nextContent);
   }
 
-  if (!selectedVideo) {
+  if (!selectedContent) {
     return (
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -69,20 +70,19 @@ export default function VideoPage() {
     );
   }
 
-  const upNextVideos = videos.filter((v) => v.id !== selectedVideo.id);
+  const upNextContent = videos.filter((v) => v.id !== selectedContent.id);
 
-  if (selectedVideo.type === 'story') {
+  if (selectedContent.type === 'story') {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <div className="flex flex-col lg:flex-row items-start justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="w-full max-w-sm">
-            <StoryPlayer
-              video={selectedVideo}
-              onVideoEnd={handleNextVideo}
+        <div className="flex flex-col lg:flex-row items-start justify-center gap-16 px-4 sm:px-6 lg:px-8 py-12">
+          <div className="w-full max-w-2xl">
+            <StoryViewer
+              story={selectedContent}
             />
           </div>
-          <div className="w-full max-w-sm lg:max-w-xs">
-            <UpNext videos={upNextVideos.filter(v => v.type === 'story')} onVideoSelect={handleVideoSelect} />
+          <div className="w-full lg:w-96 lg:sticky lg:top-8">
+            <UpNext videos={upNextContent.filter(v => v.type === 'story')} onVideoSelect={handleContentSelect} />
           </div>
         </div>
       </div>
@@ -91,19 +91,19 @@ export default function VideoPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm_px-6 lg_px-8 pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8 pt-8">
         <div className="lg:col-span-2 xl:col-span-3">
           <VideoPlayer
-            video={selectedVideo}
-            onVideoEnd={() => handleVideoSelect(upNextVideos[0])}
+            video={selectedContent}
+            onVideoEnd={() => handleContentSelect(upNextContent.filter(v => v.type === 'video')[0])}
           />
           <div className="mt-4">
-            <h1 className="text-2xl font-bold font-headline">{selectedVideo.title}</h1>
-            <p className="text-muted-foreground">{selectedVideo.views} views</p>
+            <h1 className="text-2xl font-bold font-headline">{selectedContent.title}</h1>
+            <p className="text-muted-foreground">{selectedContent.views} views</p>
           </div>
         </div>
         <div className="lg:col-span-1 xl:col-span-1">
-          <UpNext videos={upNextVideos.filter(v => v.type === 'video')} onVideoSelect={handleVideoSelect} />
+          <UpNext videos={upNextContent.filter(v => v.type === 'video')} onVideoSelect={handleContentSelect} />
         </div>
       </div>
     </div>

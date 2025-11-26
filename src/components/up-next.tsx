@@ -2,12 +2,12 @@
 'use client';
 
 import Image from 'next/image';
-import type { Video } from '@/lib/data';
+import type { ContentItem } from '@/lib/data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 type UpNextProps = {
-  videos: Video[];
-  onVideoSelect: (video: Video) => void;
+  videos: ContentItem[];
+  onVideoSelect: (video: ContentItem) => void;
 };
 
 export function UpNext({ videos, onVideoSelect }: UpNextProps) {

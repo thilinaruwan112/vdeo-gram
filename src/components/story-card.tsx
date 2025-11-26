@@ -1,11 +1,11 @@
 
 import Image from 'next/image';
-import { Eye, Play } from 'lucide-react';
-import type { Video } from '@/lib/data';
-import { Card, CardContent } from '@/components/ui/card';
+import { Eye } from 'lucide-react';
+import type { ContentItem } from '@/lib/data';
+import { Card } from '@/components/ui/card';
 
 type StoryCardProps = {
-  story: Video;
+  story: ContentItem & { type: 'story' };
 };
 
 export function StoryCard({ story }: StoryCardProps) {
@@ -30,10 +30,6 @@ export function StoryCard({ story }: StoryCardProps) {
                 <Eye className="w-3.5 h-3.5" />
                 <span>{story.views}</span>
             </div>
-        </div>
-
-        <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <Play className="w-16 h-16 text-primary" fill="currentColor"/>
         </div>
       </div>
     </Card>
