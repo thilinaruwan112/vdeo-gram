@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export function AppHeader() {
   return (
     <header className="p-4 sm:p-6 lg:p-8 flex items-center gap-4">
-        <SidebarTrigger />
+        <SidebarTrigger className="flex" />
         <div className="relative w-full max-w-sm">
           <Input
             type="search"
