@@ -6,14 +6,12 @@ import { Badge } from '@/components/ui/badge';
 
 type VideoCardProps = {
   video: Video;
-  onVideoSelect: (video: Video) => void;
 };
 
-export function VideoCard({ video, onVideoSelect }: VideoCardProps) {
+export function VideoCard({ video }: VideoCardProps) {
   return (
     <Card
-      className="group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1"
-      onClick={() => onVideoSelect(video)}
+      className="group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 h-full"
     >
       <div className="relative aspect-video">
         <Image

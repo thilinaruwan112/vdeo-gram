@@ -18,7 +18,6 @@ import { cn } from '@/lib/utils';
 
 type VideoPlayerProps = {
   video: Video | null;
-  onClose: () => void; // Keep for potential future use, but not for dialog
   onVideoEnd?: () => void;
 };
 

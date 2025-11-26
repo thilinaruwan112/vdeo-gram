@@ -3,13 +3,19 @@ import { PlaceHolderImages, type ImagePlaceholder } from './placeholder-images';
 export type Video = {
   id: string;
   title: string;
+  slug: string;
   duration: string;
   views: string;
   thumbnail: ImagePlaceholder;
   videoSrc: string;
 };
 
-const videoThumbnails = PlaceHolderImages.filter(img => img.id.startsWith('videoThumb'));
+const createSlug = (title: string) => {
+    return title
+        .toLowerCase()
+        .replace(/ /g, '-')
+        .replace(/[^\w-]+/g, '');
+};
 
 const videoData = [
   { id: '1', title: 'Cybernetic Dreams: A Journey Through Neo-Tokyo', duration: '12:34', views: '1.2M', videoSrc: 'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
@@ -24,10 +30,15 @@ const videoData = [
 
 export const videos: Video[] = videoData.map((video, index) => ({
   ...video,
-  thumbnail: videoThumbnails[index] || {
+  slug: createSlug(video.title),
+  thumbnail: PlaceHolderImages.find(img => img.id === `videoThumb${index + 1}`) || {
     id: `videoThumb${index + 1}`,
     description: `Thumbnail for video ${index + 1}`,
     imageUrl: `https://picsum.photos/seed/v${index + 1}/600/400`,
     imageHint: 'abstract'
   },
 }));
+
+export const getVideoBySlug = (slug: string) => {
+    return videos.find(video => video.slug === slug);
+}
