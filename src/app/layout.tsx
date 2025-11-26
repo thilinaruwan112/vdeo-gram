@@ -1,14 +1,33 @@
-import type {Metadata} from 'next';
+'use client';
+import type { Metadata } from 'next';
+import { usePathname } from 'next/navigation';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
+import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: 'VideoLibrary',
   description: 'An immersive video browsing experience.',
 };
+
+function AppBody({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isVideoPage = pathname.startsWith('/video/');
+
+  return (
+    <div className="flex flex-col h-screen">
+      <AppHeader showSidebarTrigger={!isVideoPage} />
+      <div className="flex flex-1 overflow-hidden">
+        {!isVideoPage && <AppSidebar />}
+        <main className="flex-1 overflow-y-auto">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -24,15 +43,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <div className="flex flex-col h-screen">
-            <AppHeader />
-            <div className="flex flex-1 overflow-hidden">
-              <AppSidebar />
-              <main className="flex-1 overflow-y-auto">
-                {children}
-              </main>
-            </div>
-          </div>
+          <AppBody>{children}</AppBody>
         </SidebarProvider>
         <Toaster />
       </body>
