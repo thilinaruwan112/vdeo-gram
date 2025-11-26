@@ -53,6 +53,30 @@
       "description": "Thumbnail for video 8",
       "imageUrl": "https://images.unsplash.com/photo-1606138369223-fb3a260d9b99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwY2FyfGVufDB8fHx8MTc2NDE3NDcwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "futuristic car"
+    },
+    {
+      "id": "shortThumb1",
+      "description": "Thumbnail for short 1",
+      "imageUrl": "https://images.unsplash.com/photo-1520034475321-cbe63696469a?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "abstract science"
+    },
+    {
+      "id": "shortThumb2",
+      "description": "Thumbnail for short 2",
+      "imageUrl": "https://images.unsplash.com/photo-1511920183353-30c14407b789?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "coffee art"
+    },
+    {
+      "id": "shortThumb3",
+      "description": "Thumbnail for short 3",
+      "imageUrl": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "city parkour"
+    },
+    {
+      "id": "shortThumb4",
+      "description": "Thumbnail for short 4",
+      "imageUrl": "https://images.unsplash.com/photo-1614272845763-7da9eea85b88?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "intricate machine"
     }
   ]
 }
