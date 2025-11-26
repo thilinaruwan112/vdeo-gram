@@ -29,6 +29,7 @@ export default function VideoPage() {
 
   useEffect(() => {
     if (!selectedVideo) {
+      setLoadingProgress(0); // Reset progress on new load
       const interval = setInterval(() => {
         setLoadingProgress((prev) => {
           if (prev >= 95) {
@@ -57,10 +58,8 @@ export default function VideoPage() {
 
   if (!selectedVideo) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="w-1/2 max-w-sm">
-          <Progress value={loadingProgress} />
-        </div>
+      <div className="fixed top-0 left-0 w-full z-50">
+        <Progress value={loadingProgress} className="h-1 rounded-none bg-accent" />
       </div>
     );
   }
