@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { videos, getVideoBySlug, type Video } from '@/lib/data';
 import { VideoPlayer } from '@/components/video-player';
-import { ShortPlayer } from '@/components/short-player';
+import { StoryPlayer } from '@/components/story-player';
 import { UpNext } from '@/components/up-next';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -71,18 +71,18 @@ export default function VideoPage() {
 
   const upNextVideos = videos.filter((v) => v.id !== selectedVideo.id);
 
-  if (selectedVideo.type === 'short') {
+  if (selectedVideo.type === 'story') {
     return (
       <div className="min-h-screen bg-background text-foreground">
         <div className="flex flex-col lg:flex-row items-start justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
           <div className="w-full max-w-sm">
-            <ShortPlayer
+            <StoryPlayer
               video={selectedVideo}
               onVideoEnd={handleNextVideo}
             />
           </div>
           <div className="w-full max-w-sm lg:max-w-xs">
-            <UpNext videos={upNextVideos.filter(v => v.type === 'short')} onVideoSelect={handleVideoSelect} />
+            <UpNext videos={upNextVideos.filter(v => v.type === 'story')} onVideoSelect={handleVideoSelect} />
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { videos, type Video } from '@/lib/data';
 import { VideoGrid } from '@/components/video-grid';
-import { ShortsGrid } from '@/components/shorts-grid';
+import { StoriesGrid } from '@/components/stories-grid';
 import { BannerAd } from '@/components/banner-ad';
 import { Separator } from '@/components/ui/separator';
 
@@ -21,7 +21,7 @@ export default function Home() {
   }, []);
 
   const featuredVideos = videos.filter((v) => v.type === 'video');
-  const featuredShorts = videos.filter((v) => v.type === 'short');
+  const featuredStories = videos.filter((v) => v.type === 'story');
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -36,10 +36,10 @@ export default function Home() {
         />
         <Separator className="my-12" />
         <h2 className="text-2xl font-bold font-headline mb-6">
-          Featured Shorts
+          Featured Stories
         </h2>
-        <ShortsGrid
-          shorts={featuredShorts}
+        <StoriesGrid
+          stories={featuredStories}
           isLoading={isLoading}
         />
       </div>

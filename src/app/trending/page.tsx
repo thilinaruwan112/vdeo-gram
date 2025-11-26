@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { videos } from '@/lib/data';
 import { VideoGrid } from '@/components/video-grid';
-import { ShortsGrid } from '@/components/shorts-grid';
+import { StoriesGrid } from '@/components/stories-grid';
 import { Separator } from '@/components/ui/separator';
 
 export default function TrendingPage() {
@@ -25,7 +25,7 @@ export default function TrendingPage() {
   });
 
   const trendingVideos = trendingContent.filter((v) => v.type === 'video');
-  const trendingShorts = trendingContent.filter((v) => v.type === 'short');
+  const trendingStories = trendingContent.filter((v) => v.type === 'story');
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -47,17 +47,17 @@ export default function TrendingPage() {
           </>
         )}
         
-        {trendingVideos.length > 0 && trendingShorts.length > 0 && (
+        {trendingVideos.length > 0 && trendingStories.length > 0 && (
             <Separator className="my-12" />
         )}
 
-        {trendingShorts.length > 0 && (
+        {trendingStories.length > 0 && (
             <>
                 <h2 className="text-2xl font-bold font-headline mb-6">
-                Trending Shorts
+                Trending Stories
                 </h2>
-                <ShortsGrid
-                shorts={trendingShorts}
+                <StoriesGrid
+                stories={trendingStories}
                 isLoading={isLoading}
                 />
             </>

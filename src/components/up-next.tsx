@@ -11,7 +11,7 @@ type UpNextProps = {
 };
 
 export function UpNext({ videos, onVideoSelect }: UpNextProps) {
-  const isShorts = videos.every(v => v.type === 'short');
+  const isStories = videos.every(v => v.type === 'story');
   
   return (
     <div>
@@ -24,7 +24,7 @@ export function UpNext({ videos, onVideoSelect }: UpNextProps) {
                   className="flex items-center gap-4 cursor-pointer group"
                   onClick={() => onVideoSelect(video)}
               >
-                  <div className={`relative ${isShorts ? 'w-20 h-28' : 'w-32 h-20'} rounded-md overflow-hidden shrink-0`}>
+                  <div className={`relative ${isStories ? 'w-20 h-28' : 'w-32 h-20'} rounded-md overflow-hidden shrink-0`}>
                   <Image
                       src={video.thumbnail.imageUrl}
                       alt={video.title}
