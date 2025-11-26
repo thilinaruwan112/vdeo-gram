@@ -41,15 +41,7 @@ export default function VideoPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="p-4 sm:p-6 lg:p-8">
-        <Link href="/" legacyBehavior>
-          <Button variant="ghost">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to browse
-          </Button>
-        </Link>
-      </header>
-      <main className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8">
+      <main className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4 sm:px-6 lg:px-8 pt-8">
         <div className="lg:col-span-2 xl:col-span-3">
           <VideoPlayer
             video={selectedVideo}

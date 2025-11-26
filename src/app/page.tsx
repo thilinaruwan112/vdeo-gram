@@ -6,7 +6,6 @@ import { videos, type Video } from '@/lib/data';
 import { VideoGrid } from '@/components/video-grid';
 import { ShortsGrid } from '@/components/shorts-grid';
 import { BannerAd } from '@/components/banner-ad';
-import { Navbar } from '@/components/navbar';
 import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
@@ -24,8 +23,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-
       <main className="px-4 sm:px-6 lg:px-8 pb-16">
         <BannerAd />
         <h2 className="text-2xl font-bold font-headline mb-6">
@@ -47,5 +44,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
