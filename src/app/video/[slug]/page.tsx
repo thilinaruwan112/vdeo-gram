@@ -45,7 +45,7 @@ export default function VideoPage() {
   if (selectedVideo.type === 'short') {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <main className="flex flex-col lg:flex-row items-center justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
+        <main className="flex flex-col lg:flex-row items-start justify-center gap-8 px-4 sm:px-6 lg:px-8 pt-8">
           <div className="w-full max-w-sm">
             <ShortPlayer
               video={selectedVideo}
