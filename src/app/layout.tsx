@@ -6,6 +6,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
+import { NProgressProvider } from '@/components/nprogress-provider';
+import './nprogress.css';
 
 const metadata: Metadata = {
   title: 'VideoLibrary',
@@ -42,9 +44,11 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <AppBody>{children}</AppBody>
-        </SidebarProvider>
+        <NProgressProvider>
+          <SidebarProvider>
+            <AppBody>{children}</AppBody>
+          </SidebarProvider>
+        </NProgressProvider>
         <Toaster />
       </body>
     </html>

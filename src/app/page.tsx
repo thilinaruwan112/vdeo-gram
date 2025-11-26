@@ -9,12 +9,14 @@ import { BannerAd } from '@/components/banner-ad';
 import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
+  // Data is now loaded on the server, but we can keep a brief client-side loading for effect if needed
   useEffect(() => {
+    setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1500); // Simulate network delay
+    }, 200); // Short delay for visual transition
     return () => clearTimeout(timer);
   }, []);
 

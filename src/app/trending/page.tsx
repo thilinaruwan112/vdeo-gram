@@ -8,12 +8,13 @@ import { ShortsGrid } from '@/components/shorts-grid';
 import { Separator } from '@/components/ui/separator';
 
 export default function TrendingPage() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 500); // Shorter delay for trending page
+    }, 200); 
     return () => clearTimeout(timer);
   }, []);
 
